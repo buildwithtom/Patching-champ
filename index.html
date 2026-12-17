@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4efdf" />
+    <title>Patching Champ · Aquarium Arcade</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 32" aria-hidden="true">
+          <path
+            d="M3 9Q20 -3 30 13L38 7V24L30 19Q16 34 3 21L8 16Z"
+            fill="currentColor"
+          />
+          <circle cx="13" cy="12" r="2" fill="#f6f2e4" />
+          <path
+            d="M14 19Q17 23 22 18M22 8Q27 15 22 21"
+            stroke="#f6f2e4"
+            fill="none"
+            stroke-width="2"
+          /></svg
+        >Aquarium Arcade
+      </div>
+      <button id="mute" class="outline" aria-pressed="false">
+        <span id="speaker"></span><span id="soundText">Sound on</span>
+      </button>
+    </header>
+    <main>
+      <section class="cabinet" aria-label="Aquarium game">
+        <div class="titlebar">
+          <div class="plate">
+            <i class="screw"></i>
+            <h1>Patching Champ</h1>
+            <i class="screw"></i>
+          </div>
+          <div class="clock" aria-label="Time remaining">
+            <span class="clockIcon">◷</span><strong id="time">01:00</strong>
+          </div>
+        </div>
+        <div class="bench">
+          <div id="aquarium">
+            <canvas
+              id="tank"
+              aria-label="Animated aquarium with two silver fish and one yellow fish"
+            ></canvas>
+            <div id="targets"></div>
+            <span class="tankTag">FIG. 01 &nbsp;/&nbsp; FRESHWATER</span>
+          </div>
+          <button id="pump" aria-label="Hold the hand pump to refill">
+            <canvas id="machine"></canvas
+            ><span class="pumpLabel">HAND PUMP</span>
+          </button>
+        </div>
+        <div class="rail">
+          <span class="rivet"></span>
+          <div><i id="lamp"></i><b id="status">Ready to play</b></div>
+          <span class="railRight"
+            ><span id="water">84%</span> WATER <span class="rivet"></span
+          ></span>
+        </div>
+      </section>
+      <section class="console">
+        <div>
+          <div id="smallTitle">HOW TO PLAY</div>
+          <p id="message">Hold cracks to patch. Hold the pump to refill.</p>
+        </div>
+        <button class="start" id="command">
+          <span id="playIcon">▶</span> <span id="commandText">Start game</span>
+        </button>
+      </section>
+      <footer>
+        <span class="keyTitle">KEYBOARD</span
+        ><span><kbd>←</kbd> <kbd>→</kbd> Select crack</span
+        ><span><kbd>Space</kbd> Patch</span><span><kbd>P</kbd> Pump</span>
+      </footer>
+      <div id="announce" class="sr" role="status"></div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
